@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import { notFound } from "./middleware/notFound.js";
 import { errorHandler } from "./middleware/errorHandler.js";
+import authRoutes from "./routes/auth.routes.js";
 
 //App creation
 const app = express();
@@ -22,6 +23,7 @@ app.get("/api/health", (req, res) => {
 });
 
 //middlewares
+app.use("/api/auth", authRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
