@@ -1,0 +1,4 @@
+BLUEPRINT.md
+.env
+dist/
+node_modules/
