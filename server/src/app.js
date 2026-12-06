@@ -3,7 +3,7 @@ import cors from "cors";
 import { notFound } from "./middleware/notFound.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import authRoutes from "./routes/auth.routes.js";
-
+import workspaceRoutes from "./routes/workspace.routes.js";
 //App creation
 const app = express();
 app.disable("x-powered-by");
@@ -24,6 +24,7 @@ app.get("/api/health", (req, res) => {
 
 //middlewares
 app.use("/api/auth", authRoutes);
+app.use("/api/workspaces", workspaceRoutes);
 app.use(notFound);
 app.use(errorHandler);
 

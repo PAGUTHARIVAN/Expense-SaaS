@@ -2,7 +2,6 @@ import { AppError } from "../utils/AppError.js";
 
 export const errorHandler = (err, req, res, next) => {
   const status = err.status || err.statusCode || 500;
-
   if (res.headersSent) {
     return next(err);
   }
