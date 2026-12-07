@@ -24,7 +24,8 @@ const expenseSchema = new mongoose.Schema(
     },
     notes: {
       type: String,
-      required: true,
+      default: "",
+      trim: true,
     },
     workspace: {
       required: true,
