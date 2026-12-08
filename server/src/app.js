@@ -6,7 +6,7 @@ import authRoutes from "./routes/auth.routes.js";
 import workspaceRoutes from "./routes/workspace.routes.js";
 import expenseRoutes from "./routes/expense.routes.js";
 import budgetRoutes from "./routes/budget.routes.js";
-
+import analyticsRoutes from "./routes/analytics.routes.js";
 //App creation
 const app = express();
 app.disable("x-powered-by");
@@ -30,6 +30,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/workspaces", workspaceRoutes);
 app.use("/api/workspaces/:workspaceId/expenses", expenseRoutes);
 app.use("/api/workspaces/:workspaceId/budgets", budgetRoutes);
+app.use("/api/workspaces/:workspaceId/analytics", analyticsRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
