@@ -13,7 +13,7 @@ const replaceWorkspace = (state, updated) => {
   const updateId = getDocId(updated);
   const idx = state.items.findIndex((w) => getDocId(w) === updateId);
   if (idx !== -1) {
-    state.items[idx] = updateId;
+    state.items[idx] = updated;
   }
 };
 

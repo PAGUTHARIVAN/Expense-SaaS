@@ -1,36 +1,49 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Navigate, Route, Routes } from "react-router-dom";
-import { fetchCurrentUser, logout } from "./features/auth/authSlice.js";
+import { Link, Navigate, Route, Routes } from "react-router-dom";
+import { fetchCurrentUser } from "./features/auth/authSlice.js";
 import LoginPage from "./features/auth/LoginPage.jsx";
 import RegisterPage from "./features/auth/RegisterPage.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import AppLayout from "./components/AppLayout.jsx";
+import MembersPage from "./features/workspaces/MembersPage.jsx";
+import { getDocId } from "./features/workspaces/workspaceSlice.js";
 
-function DashboardPlaceholder() {
-  const dispatch = useDispatch();
-  const { user } = useSelector((state) => state.auth);
+const DashboardPlaceholder = () => {
+  const { items, activeWorkspaceId } = useSelector((state) => state.workspaces);
+  const activeWorkspace = items.find((w) => getDocId(w) === activeWorkspaceId);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
-        <h1 className="text-2xl font-bold text-slate-900">
-          Welcome, {user?.name}
-        </h1>
-        <p className="mt-1 text-sm text-slate-500">{user?.email}</p>
-        <p className="mt-4 text-sm text-slate-600">
-          Slice 1 Auth verified with Tailwind. Workspaces & Dashboard come next.
-        </p>
-        <button
-          type="button"
-          onClick={() => dispatch(logout())}
-          className="mt-6 cursor-pointer rounded-lg bg-slate-200 px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-300"
+    <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h1 className="text-2xl font-bold text-slate-900">
+        {activeWorkspace ? activeWorkspace.name : "No workspace selected"}
+      </h1>
+
+      <p className="mt-2 text-sm text-slate-600">
+        {activeWorkspace
+          ? "Slice 2 ready! Monthly analytics cards and charts will go here in Slice 4."
+          : "Create your first workspace in the sidebar or on the Members & Settings page."}
+      </p>
+      {!activeWorkspace && (
+        <Link
+          to="/members"
+          className="mt-4 inline-block rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
         >
-          Log out
-        </button>
-      </div>
+          Go to Members &amp; Settings
+        </Link>
+      )}
     </div>
   );
-}
+};
+
+const ComingSoon = ({ title, slice }) => {
+  return (
+    <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h1 className="text-xl font-bold text-slate-900">{title}</h1>
+      <p className="mt-1 text-sm text-slate-500">Coming right up in {slice}.</p>
+    </div>
+  );
+};
 
 function App() {
   const dispatch = useDispatch();
@@ -48,7 +61,18 @@ function App() {
       <Route path="/register" element={<RegisterPage />} />
 
       <Route element={<ProtectedRoute />}>
-        <Route path="/" element={<DashboardPlaceholder />} />
+        <Route element={<AppLayout />}>
+          <Route path="/" element={<DashboardPlaceholder />} />
+          <Route
+            path="/expenses"
+            element={<ComingSoon title="Expenses" slice="Slice 3" />}
+          />
+          <Route
+            path="/budgets"
+            element={<ComingSoon title="Budgets" slice="Slice 3" />}
+          />
+          <Route path="/members" element={<MembersPage />} />
+        </Route>
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
