@@ -82,12 +82,12 @@ function WorkspaceSettings({ activeWorkspace, activeId, user, saving, error }) {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
           Members &amp; Settings
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           Managing{" "}
-          <span className="font-medium text-slate-700">
+          <span className="font-medium text-slate-700 dark:text-slate-200">
             {activeWorkspace.name}
           </span>{" "}
           ({activeWorkspace.members.length}{" "}
@@ -96,19 +96,19 @@ function WorkspaceSettings({ activeWorkspace, activeId, user, saving, error }) {
       </div>
 
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
           {error}
         </div>
       )}
 
       {successMessage && (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
           {successMessage}
         </div>
       )}
 
       {!isAdmin && (
-        <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
           You have <span className="font-semibold">member</span> access. Only
           workspace admins can rename the workspace or manage members.
         </div>
@@ -116,8 +116,8 @@ function WorkspaceSettings({ activeWorkspace, activeId, user, saving, error }) {
 
       {/* Rename Workspace (Admin Only) */}
       {isAdmin && (
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-base font-semibold text-slate-900">
+        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
             Workspace name
           </h2>
           <form
@@ -129,12 +129,12 @@ function WorkspaceSettings({ activeWorkspace, activeId, user, saving, error }) {
               value={renameValue}
               onChange={(e) => setRenameValue(e.target.value)}
               required
-              className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20"
+              className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
             <button
               type="submit"
               disabled={saving}
-              className="cursor-pointer rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+              className="cursor-pointer rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200"
             >
               Save name
             </button>
@@ -144,11 +144,11 @@ function WorkspaceSettings({ activeWorkspace, activeId, user, saving, error }) {
 
       {/* Add Member (Admin Only) */}
       {isAdmin && (
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-base font-semibold text-slate-900">
+        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
             Add a member
           </h2>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             Enter the email of an existing registered user account.
           </p>
           <form
@@ -161,12 +161,12 @@ function WorkspaceSettings({ activeWorkspace, activeId, user, saving, error }) {
               onChange={(e) => setMemberEmail(e.target.value)}
               placeholder="teammate@example.com"
               required
-              className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20"
+              className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-400"
             />
             <select
               value={memberRole}
               onChange={(e) => setMemberRole(e.target.value)}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20"
+              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             >
               <option value="member">Member</option>
               <option value="admin">Admin</option>
@@ -183,11 +183,13 @@ function WorkspaceSettings({ activeWorkspace, activeId, user, saving, error }) {
       )}
 
       {/* Members List */}
-      <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="border-b border-slate-200 px-6 py-4">
-          <h2 className="text-base font-semibold text-slate-900">Members</h2>
+      <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="border-b border-slate-200 px-6 py-4 dark:border-slate-800">
+          <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+            Members
+          </h2>
         </div>
-        <ul className="divide-y divide-slate-100">
+        <ul className="divide-y divide-slate-100 dark:divide-slate-800">
           {activeWorkspace.members.map((member) => {
             const memberUserId =
               typeof member.user === "object"
@@ -208,16 +210,16 @@ function WorkspaceSettings({ activeWorkspace, activeId, user, saving, error }) {
                 className="flex flex-wrap items-center justify-between gap-3 px-6 py-4"
               >
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-medium text-slate-900">
+                  <span className="text-sm font-medium text-slate-900 dark:text-slate-100">
                     {displayLabel}
                   </span>
                   {isSelf && (
-                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                       You
                     </span>
                   )}
                   {isOwner && (
-                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">
+                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
                       Owner
                     </span>
                   )}
@@ -227,8 +229,8 @@ function WorkspaceSettings({ activeWorkspace, activeId, user, saving, error }) {
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
                       member.role === "admin"
-                        ? "bg-blue-100 text-blue-700"
-                        : "bg-slate-100 text-slate-600"
+                        ? "bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300"
+                        : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
                     }`}
                   >
                     {member.role}
@@ -239,7 +241,7 @@ function WorkspaceSettings({ activeWorkspace, activeId, user, saving, error }) {
                       type="button"
                       disabled={saving}
                       onClick={() => handleRemove(memberUserId)}
-                      className="cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50 dark:text-red-400 dark:hover:bg-red-500/15"
                     >
                       Remove
                     </button>
@@ -279,21 +281,25 @@ const MembersPage = () => {
   };
 
   if (loading) {
-    return <p className="text-sm text-slate-500">Loading workspace...</p>;
+    return (
+      <p className="text-sm text-slate-500 dark:text-slate-400">
+        Loading workspace...
+      </p>
+    );
   }
 
   if (!activeWorkspace) {
     return (
-      <div className="max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="text-xl font-bold text-slate-900">
+      <div className="max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">
           Create your first workspace
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           Workspaces keep expenses, budgets, and team roles separated.
         </p>
 
         {error && (
-          <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
+          <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
             {error}
           </div>
         )}
@@ -305,7 +311,7 @@ const MembersPage = () => {
             onChange={(e) => setFirstWorkspaceName(e.target.value)}
             placeholder="e.g. Acme Engineering"
             required
-            className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20"
+            className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-400"
           />
           <button
             type="submit"
