@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="client/public/favicon.svg" alt="Expense SaaS Logo" width="64" height="64" />
+  <img src="client/public/saas.svg" alt="Expense SaaS Logo" width="64" height="64" />
   <h1>Expense SaaS</h1>
   <p>
     A full-stack, multi-tenant expense tracking and monthly budget management platform with Role-Based Access Control (RBAC), interactive Recharts analytics, and flicker-free dark mode.
