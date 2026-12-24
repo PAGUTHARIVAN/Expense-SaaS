@@ -32,8 +32,6 @@
 
 ## Screenshots
 
-Add screenshots to `docs/screenshots/` and uncomment this table:
-
 |                  Dashboard (Light Mode)                  |                 Dashboard (Dark Mode)                  |
 | :------------------------------------------------------: | :----------------------------------------------------: |
 | ![Dashboard Light](docs/screenshots/dashboard-light.png) | ![Dashboard Dark](docs/screenshots/dashboard-dark.png) |
