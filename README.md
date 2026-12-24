@@ -30,19 +30,17 @@
 
 **Expense SaaS** enables teams and individuals to manage multiple isolated workspaces, log categorized expenses, enforce monthly category budgets, and monitor spending health in real time through a responsive analytics dashboard.
 
-<!--
 ## Screenshots
 
 Add screenshots to `docs/screenshots/` and uncomment this table:
 
-| Dashboard (Light Mode) | Dashboard (Dark Mode) |
-| :---: | :---: |
+|                  Dashboard (Light Mode)                  |                 Dashboard (Dark Mode)                  |
+| :------------------------------------------------------: | :----------------------------------------------------: |
 | ![Dashboard Light](docs/screenshots/dashboard-light.png) | ![Dashboard Dark](docs/screenshots/dashboard-dark.png) |
 
-| Expense Tracking | Monthly Budgets |
-| :---: | :---: |
+|              Expense Tracking              |             Monthly Budgets              |
+| :----------------------------------------: | :--------------------------------------: |
 | ![Expenses](docs/screenshots/expenses.png) | ![Budgets](docs/screenshots/budgets.png) |
--->
 
 ---
 
