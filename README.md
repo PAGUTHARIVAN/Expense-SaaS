@@ -74,7 +74,7 @@ expense-saas/
 
 # 1. Clone the repository
 
-     `git clone https://github.com/PAGUTHARIVAN/expense-saas.git`
+     `git clone https://github.com/PAGUTHARIVAN/Expense-SaaS.git`
      `cd expense-saas`
 
 # 2. Configure & run the backend
