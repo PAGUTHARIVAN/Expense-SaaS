@@ -42,6 +42,20 @@
 
 ---
 
+## Live Demo
+
+- **Frontend (Vercel):** https://expense-saas-kappa.vercel.app
+- **Backend Health Check (Render):** https://expense-saas-wrau.onrender.com/api/health
+
+### Demo Account
+
+you can click **Fill Demo Credentials** directly on the Sign In page, or use:
+
+- **Email:** `demo@expensesaas.com`
+- **Password:** `demo@1234`
+
+> **Note:** The backend runs on Render's free tier, which spins down after inactivity. The first request or sing-in typically takes 30-60 seconds to wake the server.
+
 ## Features
 
 - **Multi-Tenant Workspaces & RBAC:** Create and switch between isolated workspaces with strict **Admin** and **Member** permissions enforced on both the API and UI.
@@ -109,8 +123,8 @@ Expense-SaaS/
 
 ### Prerequisites
 
-- **Node.js** v18+
-- **MongoDB** (local instance or MongoDB Atlas)
+- **Node.js** (v20+ recommended)
+- **MongoDB** (MongoDB Atlas connection string or local MongoDB instance)
 
 ### 1. Clone the repository
 
@@ -197,6 +211,12 @@ Open **`http://localhost:5173`** in your browser.
 - **Pure Redux Theme State:** `themeSlice` holds pure state transitions (`toggleTheme`, `setTheme`), while DOM class toggling (`document.documentElement.classList`) and `localStorage` persistence stay isolated inside a single `useEffect` in `App.jsx`.
 
 ---
+
+## Deployment Notes
+
+- **Backend (Render):** Deployed as a Node Web Service with Root Directory set to `server`, Build Command `npm install`, Start Command `npm start`, and `CLIENT_URL` configured to match the exact Vercel origin for CORS.
+
+- **Frontend (Vercel):** Deployed with Root Directory set to `client`, Vite preset, `VITE_API_URL` pointing to `https://<render-url>/api`, and `client/vercel.json` handling SPA client-side routing.
 
 ## License
 
