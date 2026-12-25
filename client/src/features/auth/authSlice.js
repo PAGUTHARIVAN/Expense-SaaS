@@ -25,7 +25,7 @@ export const loginUser = createAsyncThunk(
   "auth/login",
   async ({ email, password }, { rejectwithValue }) => {
     try {
-      const { data } = await api.post("/api/login", { email, password });
+      const { data } = await api.post("/auth/login", { email, password });
       localStorage.setItem("token", data.token);
       return data; // { token, user }
     } catch (err) {
