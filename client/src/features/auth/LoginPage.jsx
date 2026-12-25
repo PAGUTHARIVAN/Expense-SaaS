@@ -4,6 +4,11 @@ import { Link, Navigate } from "react-router-dom";
 import { clearAuthError, loginUser } from "./authSlice.js";
 import { toggleTheme } from "../theme/themeSlice.js";
 
+const DEMO_CREDENTIALS = {
+  email: "demo@expensesaas.com",
+  password: "demo@1234",
+};
+
 const LoginPage = () => {
   const dispatch = useDispatch();
   const { user, token, loading, error } = useSelector((state) => state.auth);
@@ -23,6 +28,12 @@ const LoginPage = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     dispatch(loginUser({ email, password }));
+  };
+
+  const handleFillDemo = () => {
+    dispatch(clearAuthError());
+    setEmail(DEMO_CREDENTIALS.email);
+    setPassword(DEMO_CREDENTIALS.password);
   };
 
   return (
@@ -75,6 +86,7 @@ const LoginPage = () => {
         <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
           Sign in
         </h1>
+
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           Manage team expenses and monthly budgets
         </p>
@@ -114,14 +126,28 @@ const LoginPage = () => {
             />
           </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full cursor-pointer rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {loading ? "Signing in..." : "Sign in"}
-          </button>
+          <div className="space-y-2.5 pt-1">
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full cursor-pointer rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {loading ? "Signing in..." : "Sign in"}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleFillDemo}
+              className="w-full mt-2 py-2.5 px-4 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            >
+              Fill Demo Credentials
+            </button>
+          </div>
         </form>
+
+        <p className="mt-3 text-center text-xs text-slate-400 dark:text-slate-500">
+          First sign-in may take ~30s while the free server wakes up.
+        </p>
 
         <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
           Need an account?{" "}
